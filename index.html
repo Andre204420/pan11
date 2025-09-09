@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanelaFácil - Loja Online</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif;}
+body {background:#f5f5f5;}
+header {display:flex; justify-content:space-between; align-items:center; background:#ff6600; padding:15px 30px; color:white; flex-wrap:wrap;}
+header .logo {font-size:28px; font-weight:bold;}
+header nav a {color:white; margin-left:20px; text-decoration:none; font-weight:bold;}
+header nav a:hover {text-decoration:underline;}
+.banner {background:#ffe5b4; height:300px; display:flex; align-items:center; justify-content:center; text-align:center; margin-bottom:30px;}
+.banner-text h1 {font-size:36px; color:#ff6600;}
+.banner-text p {font-size:18px; margin-top:10px;}
+.produtos {padding:20px;}
+.produtos h2 {text-align:center; font-size:32px; margin-bottom:20px;}
+.grid-produtos {display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+.produto {background:white; padding:15px; border-radius:8px; width:260px; box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.produto h3 {margin:10px 0; font-size:18px;}
+.produto .preco {color:#ff6600; font-weight:bold; margin-bottom:10px;}
+button {background:#ff6600; color:white; border:none; padding:10px 15px; cursor:pointer; border-radius:5px; font-weight:bold;}
+button:hover {background:#e65c00;}
+#carrinho {position:fixed; bottom:20px; right:20px; background:#ff6600; color:white; padding:15px; border-radius:8px; cursor:pointer; font-weight:bold; z-index:999;}
+#carrinho:hover {background:#e65c00;}
+.depoimentos {padding:30px 20px; background:#fff3e0;}
+.depoimentos h2 {text-align:center; font-size:28px; margin-bottom:20px;}
+.depoimentos-grid {display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+.depoimento {background:white; padding:15px; border-radius:8px; width:220px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center;}
+.depoimento img {width:80px; height:80px; object-fit:cover; border-radius:50%; margin-bottom:10px;}
+.depoimento p {font-size:14px; color:#555;}
+footer {text-align:center; padding:20px; background:#333; color:white; margin-top:40px;}
+.swiper {width:100%; height:200px; margin-bottom:10px;}
+.swiper-slide img {width:100%; height:200px; object-fit:cover; border-radius:5px;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">PanelaFácil</div>
+    <nav>
+        <a href="#produtos">Produtos</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <div class="banner-text">
+        <h1>Ofertas Exclusivas PIX!</h1>
+        <p>Pagando via PIX, você garante os melhores preços do mercado.</p>
+    </div>
+</section>
+
+<section id="produtos" class="produtos">
+    <h2>Nossos Produtos</h2>
+    <div class="grid-produtos">
+
+        <!-- Produto 1 -->
+        <div class="produto">
+            <div class="swiper mySwiper1">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2016/11/23/14/45/kitchen-1850563_1280.jpg" alt="Roma Plus"></div>
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2014/12/15/17/16/pot-569135_1280.jpg" alt="Roma Plus"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Roma Plus 10 peças</h3>
+            <p class="preco">De R$369,80 por <strong>R$159,40</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Roma Plus 10 peças', 159.40)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="produto">
+            <div class="swiper mySwiper2">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/08/06/00/37/cookware-2583098_1280.jpg" alt="Panelux"></div>
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/08/06/00/36/cookware-2583097_1280.jpg" alt="Panelux"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Panelux Magnific 4 peças</h3>
+            <p class="preco">De R$149,90 por <strong>R$98,70</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Panelux Magnific 4 peças', 98.70)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="produto">
+            <div class="swiper mySwiper3">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2016/11/29/06/16/kitchen-1869637_1280.jpg" alt="Elegan Rosa"></div>
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2016/11/29/06/16/kitchen-1869638_1280.jpg" alt="Elegan Rosa"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Elegan Rosa 8 peças</h3>
+            <p class="preco">De R$158,00 por <strong>R$99,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Elegan Rosa 8 peças', 99.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 4 -->
+        <div class="produto">
+            <div class="swiper mySwiper4">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2015/09/02/12/12/cookware-918844_1280.jpg" alt="Master Chef"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Master Chef 6 peças</h3>
+            <p class="preco">De R$249,90 por <strong>R$129,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Master Chef 6 peças', 129.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 5 -->
+        <div class="produto">
+            <div class="swiper mySwiper5">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/01/20/15/06/pot-1994546_1280.jpg" alt="Chef Premium"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Chef Premium 5 peças</h3>
+            <p class="preco">De R$199,90 por <strong>R$89,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Chef Premium 5 peças', 89.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 6 -->
+        <div class="produto">
+            <div class="swiper mySwiper6">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/08/06/00/37/pot-2583101_1280.jpg" alt="Culinária Fácil"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Culinária Fácil 7 peças</h3>
+            <p class="preco">De R$179,90 por <strong>R$79,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Culinária Fácil 7 peças', 79.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 7 -->
+        <div class="produto">
+            <div class="swiper mySwiper7">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2015/09/02/12/14/pot-918849_1280.jpg" alt="Panela Express"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Panela Express 4 peças</h3>
+            <p class="preco">De R$129,90 por <strong>R$59,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Panela Express 4 peças', 59.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 8 -->
+        <div class="produto">
+            <div class="swiper mySwiper8">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2015/09/02/12/12/pot-918848_1280.jpg" alt="Cozinha Fácil"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Cozinha Fácil 8 peças</h3>
+            <p class="preco">De R$189,90 por <strong>R$89,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Cozinha Fácil 8 peças', 89.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 9 -->
+        <div class="produto">
+            <div class="swiper mySwiper9">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/08/06/00/37/kitchen-2583095_1280.jpg" alt="Gourmet Chef"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Gourmet Chef 9 peças</h3>
+            <p class="preco">De R$299,90 por <strong>R$149,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Gourmet Chef 9 peças', 149.90)">Adicionar ao Carrinho</button>
+        </div>
+
+        <!-- Produto 10 -->
+        <div class="produto">
+            <div class="swiper mySwiper10">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://cdn.pixabay.com/photo/2017/08/06/00/37/kitchen-2583100_1280.jpg" alt="Panela Deluxe"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <h3>Jogo Panela Deluxe 10 peças</h3>
+            <p class="preco">De R$399,90 por <strong>R$179,90</strong></p>
+            <button onclick="adicionarCarrinho('Jogo Panela Deluxe 10 peças', 179.90)">Adicionar ao Carrinho</button>
+        </div>
+
+    </div>
+</section>
+
+<div id="carrinho">Carrinho (0)</div>
+
+<section id="depoimentos" class="depoimentos">
+    <h2>O que nossos clientes dizem</h2>
+    <div class="depoimentos-grid">
+        <div class="depoimento">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Cliente 1">
+            <p>"Comprei e recebi rápido! Produto ótimo e barato via PIX." - Maria S.</p>
+        </div>
+        <div class="depoimento">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 2">
+            <p>"Amei o jogo de panelas. Pagamento PIX super fácil." - João P.</p>
+        </div>
+        <div class="depoimento">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente 3">
+            <p>"Recomendo! Atendimento rápido e confiável." - Ana L.</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contato">
+    <p>PanelaFácil - Imperatriz-MA | WhatsApp: (99) 99999-9999</p>
+    <p>Pagamentos via PIX: <strong id="chavePix">99981600492</strong> <button onclick="copiarPix()">Copiar PIX</button></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+// Inicializa Swiper
+for(let i=1;i<=10;i++){
+    new Swiper(`.mySwiper${i}`, {pagination:{el:".swiper-pagination", clickable:true}});
+}
+
+// Carrinho simples
+let carrinhoCount = 0;
+function adicionarCarrinho(nome, preco){
+    carrinhoCount++;
+    document.getElementById('carrinho').innerText = `Carrinho (${carrinhoCount})`;
+    alert(`${nome} adicionado ao carrinho!`);
+}
+
+// Copiar chave PIX
+function copiarPix(){
+    const chave = document.getElementById('chavePix').innerText;
+    navigator.clipboard.writeText(chave);
+    alert('Chave PIX copiada! Pague via PIX para garantir o desconto.');
+}
+</script>
+
+</body>
+</html>
